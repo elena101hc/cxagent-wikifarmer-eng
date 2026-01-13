@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VINCULO × Wikifarmer | Customer Care AI System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lima-light: #D4ED6D;
+            --lima: #B5D63D;
+            --lima-dark: #8FB82E;
+            --coral-light: #FFB3BD;
+            --coral: #E8687A;
+            --coral-dark: #D45A6A;
+            --warm-gray: #3D3D3D;
+            --off-white: #F5F5F3;
+            --white: #FFFFFF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--warm-gray); overflow-x: hidden; }
+        
+        .floating-shapes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .shape { position: absolute; border-radius: 20%; opacity: 0.12; transform: rotate(45deg); }
+        .shape-1 { width: 300px; height: 300px; background: linear-gradient(135deg, var(--lima-light), var(--lima)); top: 10%; right: -100px; animation: float1 20s ease-in-out infinite; }
+        .shape-2 { width: 200px; height: 200px; background: linear-gradient(135deg, var(--coral-light), var(--coral)); top: 40%; left: -50px; animation: float2 25s ease-in-out infinite; }
+        .shape-3 { width: 150px; height: 150px; background: linear-gradient(135deg, var(--lima), var(--lima-dark)); bottom: 20%; right: 10%; animation: float3 18s ease-in-out infinite; }
+        .shape-4 { width: 100px; height: 100px; background: linear-gradient(135deg, var(--coral), var(--coral-dark)); bottom: 10%; left: 20%; animation: float4 22s ease-in-out infinite; }
+        
+        @keyframes float1 { 0%, 100% { transform: rotate(45deg) translate(0, 0); } 25% { transform: rotate(50deg) translate(-30px, 20px); } 50% { transform: rotate(40deg) translate(-20px, -30px); } 75% { transform: rotate(55deg) translate(20px, 10px); } }
+        @keyframes float2 { 0%, 100% { transform: rotate(45deg) translate(0, 0); } 25% { transform: rotate(40deg) translate(20px, -20px); } 50% { transform: rotate(50deg) translate(30px, 30px); } 75% { transform: rotate(35deg) translate(-10px, 20px); } }
+        @keyframes float3 { 0%, 100% { transform: rotate(45deg) translate(0, 0); } 33% { transform: rotate(55deg) translate(-25px, -25px); } 66% { transform: rotate(35deg) translate(25px, 15px); } }
+        @keyframes float4 { 0%, 100% { transform: rotate(45deg) translate(0, 0); } 50% { transform: rotate(60deg) translate(30px, -30px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        nav { position: fixed; top: 0; width: 100%; padding: 1rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(245, 245, 243, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(61, 61, 61, 0.1); }
+        .logo { height: 36px; display: flex; align-items: center; gap: 0.75rem; }
+        .logo svg { height: 100%; width: auto; flex-shrink: 0; }
+        .logo-text { font-size: 1.1rem; font-weight: 500; color: var(--warm-gray); letter-spacing: 0.02em; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { color: var(--warm-gray); text-decoration: none; font-size: 0.875rem; font-weight: 500; cursor: pointer; opacity: 0.7; transition: all 0.3s; }
+        .nav-links a:hover { color: var(--lima-dark); opacity: 1; }
+        
+        .content { position: relative; z-index: 1; }
+        section { padding: 8rem 4rem; }
+        .section-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 1.5rem; }
+        .section-label.coral { color: var(--coral-dark); }
+        .section-label.lima { color: var(--lima-dark); }
+        
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 4rem 4rem; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(181, 214, 61, 0.2); border: 1px solid var(--lima); padding: 0.5rem 1.25rem; border-radius: 100px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--lima-dark); margin-bottom: 2rem; width: fit-content; animation: fadeInUp 0.8s ease forwards; opacity: 0; }
+        .hero-badge::before { content: ''; width: 8px; height: 8px; background: var(--lima); border-radius: 50%; animation: pulse 2s infinite; }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 2rem; max-width: 800px; animation: fadeInUp 0.8s ease 0.2s forwards; opacity: 0; }
+        .hero h1 .highlight { color: var(--lima-dark); font-weight: 500; }
+        .hero-subtitle { font-size: 1.125rem; max-width: 560px; line-height: 1.7; margin-bottom: 3rem; animation: fadeInUp 0.8s ease 0.4s forwards; opacity: 0; }
+        .hero-cta { display: flex; gap: 1rem; animation: fadeInUp 0.8s ease 0.6s forwards; opacity: 0; }
+        
+        .btn { padding: 1rem 2rem; border-radius: 100px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.3s; cursor: pointer; display: inline-block; border: none; font-family: inherit; }
+        .btn-primary { background: var(--lima); color: var(--warm-gray); border: 2px solid var(--lima); }
+        .btn-primary:hover { background: var(--lima-dark); border-color: var(--lima-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(181, 214, 61, 0.4); }
+        .btn-secondary { background: transparent; color: var(--warm-gray); border: 2px solid rgba(61, 61, 61, 0.2); }
+        .btn-secondary:hover { border-color: var(--coral); color: var(--coral-dark); transform: translateY(-2px); }
+        
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding: 4rem; border-top: 1px solid rgba(61, 61, 61, 0.1); border-bottom: 1px solid rgba(61, 61, 61, 0.1); background: var(--white); }
+        .stat-item { text-align: center; opacity: 0; transform: translateY(20px); transition: all 0.6s; }
+        .stat-item.visible { opacity: 1; transform: translateY(0); }
+        .stat-number { font-size: 3.5rem; font-weight: 300; color: var(--lima-dark); line-height: 1; margin-bottom: 0.5rem; }
+        .stat-label { font-size: 0.8rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.1em; }
+        
+        .problem { background: var(--off-white); }
+        .problem h2, .solution h2, .comparison h2, .timeline h2, .investment h2, .about-content h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 400; line-height: 1.3; margin-bottom: 3rem; max-width: 750px; }
+        .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+        .problem-card { background: var(--white); border: 1px solid rgba(61, 61, 61, 0.1); border-radius: 16px; padding: 2rem; transition: all 0.4s; opacity: 0; transform: translateY(30px); }
+        .problem-card.visible { opacity: 1; transform: translateY(0); }
+        .problem-card:hover { border-color: var(--coral); transform: translateY(-8px); box-shadow: 0 20px 50px rgba(232, 104, 122, 0.15); }
+        .problem-icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: block; }
+        .problem-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .problem-card p { opacity: 0.7; font-size: 0.9rem; line-height: 1.6; }
+        
+        .solution { background: var(--white); }
+        .solution-subtitle { opacity: 0.7; font-size: 1.1rem; margin-bottom: 4rem; max-width: 550px; }
+        .architecture { background: var(--off-white); border: 1px solid rgba(61, 61, 61, 0.1); border-radius: 24px; padding: 3rem; position: relative; overflow: hidden; }
+        .architecture::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--lima), var(--coral)); }
+        .arch-title { font-size: 1.25rem; font-weight: 500; margin-bottom: 2rem; text-align: center; }
+        .arch-flow { display: flex; flex-direction: column; gap: 1.5rem; }
+        .arch-layer { background: var(--white); border: 1px solid rgba(61, 61, 61, 0.1); border-radius: 12px; padding: 1.5rem; transition: all 0.3s; opacity: 0; transform: translateX(-30px); }
+        .arch-layer.visible { opacity: 1; transform: translateX(0); }
+        .arch-layer:hover { border-color: var(--lima); box-shadow: 0 10px 30px rgba(181, 214, 61, 0.1); }
+        .arch-layer-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .arch-layer-number { width: 36px; height: 36px; background: var(--lima); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+        .arch-layer-title { font-weight: 600; font-size: 0.95rem; }
+        .channels-grid { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .channel-tag { background: rgba(181, 214, 61, 0.15); border: 1px solid var(--lima); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.75rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; }
+        .channel-tag:hover { background: var(--lima); transform: scale(1.05); }
+        .ai-agents { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .ai-agent-card { background: var(--off-white); border: 1px solid var(--lima); border-radius: 12px; padding: 1.25rem; transition: all 0.3s; }
+        .ai-agent-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(181, 214, 61, 0.15); }
+        .ai-agent-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+        .ai-agent-card ul { list-style: none; font-size: 0.8rem; opacity: 0.8; }
+        .ai-agent-card li { padding: 0.3rem 0; }
+        .ai-agent-card li::before { content: '→ '; color: var(--lima-dark); }
+        .output-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .output-card { background: var(--off-white); border-radius: 12px; padding: 1.5rem; text-align: center; border: 1px solid rgba(61, 61, 61, 0.1); transition: all 0.3s; }
+        .output-card:hover { border-color: var(--lima); }
+        .output-percentage { font-size: 3rem; font-weight: 300; color: var(--lima-dark); line-height: 1; }
+        .output-label { font-size: 0.8rem; opacity: 0.7; margin-top: 0.5rem; line-height: 1.4; }
+        
+        .comparison { background: var(--off-white); }
+        .comparison h2 { text-align: center; margin-bottom: 4rem; }
+        .comparison-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+        .comparison-table th { padding: 1.5rem; text-align: left; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.7rem; opacity: 0.6; border-bottom: 2px solid var(--off-white); }
+        .comparison-table th:last-child { background: rgba(181, 214, 61, 0.2); color: var(--lima-dark); opacity: 1; }
+        .comparison-table td { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--off-white); opacity: 0.7; }
+        .comparison-table td:last-child { background: rgba(181, 214, 61, 0.08); font-weight: 500; opacity: 1; }
+        .comparison-table tbody tr:hover { background: var(--off-white); }
+        .comparison-table .feature-name { font-weight: 500; opacity: 1; }
+        .check { color: var(--lima-dark); font-weight: 600; }
+        
+        .timeline { background: var(--white); }
+        .timeline-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+        .timeline-week { position: relative; padding: 2rem; background: var(--off-white); border: 1px solid rgba(61, 61, 61, 0.1); border-radius: 16px; transition: all 0.4s; opacity: 0; transform: translateY(30px); }
+        .timeline-week.visible { opacity: 1; transform: translateY(0); }
+        .timeline-week:hover { border-color: var(--lima); transform: translateY(-8px); box-shadow: 0 20px 50px rgba(181, 214, 61, 0.15); }
+        .timeline-week::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--lima), var(--lima-dark)); border-radius: 16px 16px 0 0; transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+        .timeline-week:hover::before { transform: scaleX(1); }
+        .week-number { font-size: 3.5rem; font-weight: 200; color: var(--lima); line-height: 1; margin-bottom: 1rem; }
+        .week-title { font-weight: 600; margin-bottom: 1rem; font-size: 0.95rem; }
+        .week-tasks { list-style: none; font-size: 0.85rem; opacity: 0.8; }
+        .week-tasks li { padding: 0.4rem 0; padding-left: 1.25rem; position: relative; }
+        .week-tasks li::before { content: '✓'; position: absolute; left: 0; color: var(--lima-dark); font-weight: bold; }
+        
+        .investment { text-align: center; background: var(--off-white); }
+        .price-card { max-width: 480px; margin: 0 auto; background: var(--white); border: 2px solid var(--lima); border-radius: 24px; padding: 2.5rem; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(181, 214, 61, 0.15); }
+        .price-card::before { content: 'EXCLUSIVE PROPOSAL'; position: absolute; top: 22px; right: -35px; background: var(--lima); padding: 0.4rem 3rem; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; transform: rotate(45deg); }
+        .price-details { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+        .price-item { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; background: var(--off-white); border-radius: 12px; border: 1px solid rgba(61, 61, 61, 0.08); }
+        .price-item-label { font-size: 0.85rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em; }
+        .price-item-value { font-size: 1.35rem; font-weight: 500; }
+        .price-item-value.highlight { color: var(--lima-dark); }
+        .price-includes { text-align: left; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(61, 61, 61, 0.1); }
+        .price-includes h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.6; margin-bottom: 1.25rem; }
+        .price-includes ul { list-style: none; font-size: 0.875rem; }
+        .price-includes li { padding: 0.5rem 0; display: flex; align-items: center; gap: 0.75rem; }
+        .price-includes li::before { content: '✓'; color: var(--lima-dark); font-weight: bold; font-size: 0.9rem; }
+        
+        .about { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; background: var(--white); }
+        .about-content h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+        .about-content p { opacity: 0.7; line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+        .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+        .highlight-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .highlight-icon { width: 44px; height: 44px; background: rgba(181, 214, 61, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+        .highlight-text h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .highlight-text p { font-size: 0.75rem; opacity: 0.6; margin: 0; }
+        .about-visual { display: flex; align-items: center; justify-content: center; }
+        .about-visual svg { max-width: 280px; opacity: 0.15; }
+        
+        .cta { text-align: center; position: relative; overflow: hidden; background: var(--off-white); }
+        .cta::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 500px; height: 500px; background: radial-gradient(ellipse at center, rgba(181, 214, 61, 0.2) 0%, transparent 70%); pointer-events: none; }
+        .cta h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 300; margin-bottom: 1.5rem; position: relative; }
+        .cta p { opacity: 0.7; font-size: 1.1rem; margin-bottom: 2.5rem; position: relative; }
+        
+        footer { padding: 2rem 4rem; border-top: 1px solid rgba(61, 61, 61, 0.1); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; opacity: 0.6; background: var(--white); }
+        footer .footer-logo { height: 22px; display: flex; align-items: center; gap: 0.5rem; opacity: 0.4; }
+        footer .footer-logo svg { height: 100%; width: auto; }
+        footer .footer-logo-text { font-size: 0.7rem; font-weight: 500; color: var(--warm-gray); letter-spacing: 0.02em; }
+        
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        
+        @media (max-width: 1024px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .problem-grid, .about { grid-template-columns: 1fr; }
+            .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-visual { display: none; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 1rem 2rem; } .nav-links { display: none; }
+            section { padding: 4rem 2rem; }
+            .stats, .timeline-grid { grid-template-columns: 1fr; }
+            .ai-agents, .output-grid, .about-highlights { grid-template-columns: 1fr; }
+            footer { flex-direction: column; gap: 1rem; text-align: center; }
+            .floating-shapes .shape { opacity: 0.06; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <nav>
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <style>
+                        .squircle-green { fill: #B5D63D; }
+                        .squircle-pink { fill: #E8687A; }
+                    </style>
+                </defs>
+                <g>
+                    <!-- Left squircle - lime green, positioned lower and to the left -->
+                    <rect class="squircle-green" x="1" y="8" width="22" height="22" rx="6" ry="6" opacity="0.95"/>
+                    <!-- Right squircle - pink, positioned higher and to the right -->
+                    <rect class="squircle-pink" x="17" y="2" width="22" height="22" rx="6" ry="6" opacity="0.95"/>
+                </g>
+            </svg>
+            <span class="logo-text">VINCULO</span>
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="scrollToSection('problem')">The Problem</a></li>
+            <li><a onclick="scrollToSection('solution')">The Solution</a></li>
+            <li><a onclick="scrollToSection('comparison')">Comparison</a></li>
+            <li><a onclick="scrollToSection('timeline')">Timeline</a></li>
+            <li><a onclick="scrollToSection('investment')">Investment</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <section class="hero">
+            <div class="hero-badge"><span></span>Exclusive Proposal for Wikifarmer</div>
+            <h1><span class="highlight">Intelligent</span> Customer Care that scales with you</h1>
+            <p class="hero-subtitle">An AI system that consolidates your 8 channels, automates 80% of responses, and frees your team to focus on what matters: growing Wikifarmer.</p>
+            <div class="hero-cta">
+                <a onclick="scrollToSection('solution')" class="btn btn-primary">See the solution →</a>
+                <a onclick="scrollToSection('investment')" class="btn btn-secondary">View investment</a>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-item"><div class="stat-number">8</div><div class="stat-label">Unconsolidated channels</div></div>
+            <div class="stat-item"><div class="stat-number">80%</div><div class="stat-label">Automatable queries</div></div>
+            <div class="stat-item"><div class="stat-number">4</div><div class="stat-label">Weeks to implement</div></div>
+            <div class="stat-item"><div class="stat-number">~70%</div><div class="stat-label">Savings vs. alternatives</div></div>
+        </section>
+
+        <section class="problem" id="problem">
+            <div class="section-label coral">The Challenge</div>
+            <h2 class="fade-in">You're scaling rapidly. Customer Care can't be the bottleneck.</h2>
+            <div class="problem-grid">
+                <div class="problem-card"><span class="problem-icon">🔀</span><h3>8 scattered channels</h3><p>Email, WhatsApp, chat, forms, social media... Each channel is a silo. Messages get lost. Customers wait.</p></div>
+                <div class="problem-card"><span class="problem-icon">⏰</span><h3>High response time</h3><p>Without a centralized system, every query requires investigating context. Minutes turn into hours.</p></div>
+                <div class="problem-card"><span class="problem-icon">📈</span><h3>Doesn't scale</h3><p>If you grow 10x, do you hire 10x more support staff? You need intelligence, not more hands.</p></div>
+            </div>
+        </section>
+
+        <section class="solution" id="solution">
+            <div class="section-label lima">The Solution</div>
+            <h2 class="fade-in">An AI-powered Customer Care system that works 24/7</h2>
+            <p class="solution-subtitle fade-in">Consolidation + Intelligence + Automation. All in one month.</p>
+            <div class="architecture fade-in">
+                <div class="arch-title">System Architecture</div>
+                <div class="arch-flow">
+                    <div class="arch-layer">
+                        <div class="arch-layer-header"><div class="arch-layer-number">1</div><div class="arch-layer-title">All your channels → One unified inbox</div></div>
+                        <div class="channels-grid">
+                            <span class="channel-tag">📧 Email</span><span class="channel-tag">💬 Web Chat</span><span class="channel-tag">📱 WhatsApp</span>
+                            <span class="channel-tag">📝 Forms</span><span class="channel-tag">📘 Messenger</span><span class="channel-tag">📸 Instagram</span>
+                        </div>
+                    </div>
+                    <div class="arch-layer">
+                        <div class="arch-layer-header"><div class="arch-layer-number">2</div><div class="arch-layer-title">Intelligence Layer (n8n + Claude + Pinecone)</div></div>
+                        <div class="ai-agents">
+                            <div class="ai-agent-card"><h4>🤖 Classifier Agent</h4><ul><li>Query type detection</li><li>Urgency level</li><li>Sentiment analysis</li><li>Smart routing</li></ul></div>
+                            <div class="ai-agent-card"><h4>🧠 Responder Agent</h4><ul><li>Semantic KB search</li><li>Personalized response generation</li><li>Wikifarmer tone of voice</li><li>Customer context</li></ul></div>
+                        </div>
+                    </div>
+                    <div class="arch-layer">
+                        <div class="arch-layer-header"><div class="arch-layer-number">3</div><div class="arch-layer-title">Smart Output</div></div>
+                        <div class="output-grid">
+                            <div class="output-card"><div class="output-percentage">80%</div><div class="output-label">Simple cases → Auto-draft<br>(1-click review)</div></div>
+                            <div class="output-card"><div class="output-percentage">20%</div><div class="output-label">Complex cases → Ticket + context<br>for human agent</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison" id="comparison">
+            <h2 class="fade-in">Why this approach?</h2>
+            <table class="comparison-table fade-in">
+                <thead><tr><th>Aspect</th><th>Traditional Agency</th><th>HubSpot Breeze AI</th><th>My Solution ✨</th></tr></thead>
+                <tbody>
+                    <tr><td class="feature-name">System control</td><td>Depends on them</td><td>Black box</td><td><span class="check">100% yours</span></td></tr>
+                    <tr><td class="feature-name">Customization</td><td>Limited</td><td>Very limited</td><td><span class="check">Unlimited</span></td></tr>
+                    <tr><td class="feature-name">Knowledge Base search</td><td>Keywords</td><td>Keywords</td><td><span class="check">Semantic (real AI)</span></td></tr>
+                    <tr><td class="feature-name">Vendor dependency</td><td>High</td><td>Total</td><td><span class="check">Modular / Self-hosted</span></td></tr>
+                    <tr><td class="feature-name">Monthly operating cost</td><td>€2,000-5,000</td><td>~€500+ (Enterprise)</td><td><span class="check">~€150-250</span></td></tr>
+                    <tr><td class="feature-name">Implementation time</td><td>2-3 months</td><td>Weeks</td><td><span class="check">4 weeks</span></td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="timeline" id="timeline">
+            <div class="section-label lima">Implementation Plan</div>
+            <h2 class="fade-in">4 weeks. Tangible deliverables every week.</h2>
+            <div class="timeline-grid">
+                <div class="timeline-week"><div class="week-number">01</div><div class="week-title">Setup & Consolidation</div><ul class="week-tasks"><li>Configure HubSpot Help Desk</li><li>Connect 4-5 main channels</li><li>Unified inbox operational</li><li>Basic routing workflows</li></ul></div>
+                <div class="timeline-week"><div class="week-number">02</div><div class="week-title">AI Classifier</div><ul class="week-tasks"><li>n8n + HubSpot integration</li><li>Classifier agent with Claude</li><li>Automatic categorization</li><li>Testing with real cases</li></ul></div>
+                <div class="timeline-week"><div class="week-number">03</div><div class="week-title">AI Knowledge Base</div><ul class="week-tasks"><li>Index documentation in Pinecone</li><li>Responder agent active</li><li>Draft generation</li><li>Tone and style tuning</li></ul></div>
+                <div class="timeline-week"><div class="week-number">04</div><div class="week-title">Refinement & Handover</div><ul class="week-tasks"><li>Comprehensive testing</li><li>Feedback-based adjustments</li><li>Complete documentation</li><li>Team training</li></ul></div>
+            </div>
+        </section>
+
+        <section class="investment" id="investment">
+            <div class="section-label lima">Investment</div>
+            <h2 class="fade-in">Clear terms. No surprises.</h2>
+            <div class="price-card fade-in">
+                <div class="price-details">
+                    <div class="price-item"><span class="price-item-label">Daily rate</span><span class="price-item-value highlight">€350/day</span></div>
+                    <div class="price-item"><span class="price-item-label">Project duration</span><span class="price-item-value">1 month</span></div>
+                    <div class="price-item"><span class="price-item-label">Start date</span><span class="price-item-value">To be confirmed</span></div>
+                </div>
+                <div class="price-includes">
+                    <h4>Includes</h4>
+                    <ul>
+                        <li>Channel consolidation in HubSpot</li>
+                        <li>AI classification system</li>
+                        <li>Knowledge Base with semantic search</li>
+                        <li>AI auto-response agent</li>
+                        <li>WhatsApp integration via Twilio</li>
+                        <li>Complete documentation</li>
+                        <li>Team training</li>
+                    </ul>
+                </div>
+                <a href="mailto:elena@kaizenconsult.es?subject=Customer%20Care%20AI%20Project%20-%20Wikifarmer&body=Hi%20Elena%2C%0A%0AI%27d%20like%20to%20confirm%20the%20Customer%20Care%20AI%20project%20we%27ve%20discussed.%0A%0A" class="btn btn-primary" style="width: 100%; margin-top: 2rem; text-align: center;">Confirm project →</a>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="about-content">
+                <div class="section-label lima">About VINCULO</div>
+                <h2 class="fade-in">Where talent meets technology</h2>
+                <p class="fade-in">VINCULO is an AI consultancy specialized in intelligent automation for growing companies. We're not an agency that assigns juniors to your project. I work directly with you.</p>
+                <p class="fade-in">My specialty: building AI systems that actually work, with predictable costs and no vendor lock-in.</p>
+                <div class="about-highlights fade-in">
+                    <div class="highlight-item"><div class="highlight-icon">🎯</div><div class="highlight-text"><h4>AI Specialization</h4><p>Claude, GPT, n8n, Pinecone, HubSpot</p></div></div>
+                    <div class="highlight-item"><div class="highlight-icon">🔧</div><div class="highlight-text"><h4>Technical approach</h4><p>Hands-on implementation, not just consulting</p></div></div>
+                    <div class="highlight-item"><div class="highlight-icon">💡</div><div class="highlight-text"><h4>Self-hosted</h4><p>No long-term vendor dependency</p></div></div>
+                    <div class="highlight-item"><div class="highlight-icon">📊</div><div class="highlight-text"><h4>Measurable results</h4><p>Weekly deliverables</p></div></div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <svg width="280" height="280" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <style>
+                            .squircle-green { fill: #B5D63D; }
+                            .squircle-pink { fill: #E8687A; }
+                        </style>
+                    </defs>
+                    <g>
+                        <rect class="squircle-green" x="1" y="8" width="22" height="22" rx="6" ry="6" opacity="0.95"/>
+                        <rect class="squircle-pink" x="17" y="2" width="22" height="22" rx="6" ry="6" opacity="0.95"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2 class="fade-in">Ready to start?</h2>
+            <p class="fade-in">The perfect moment is now. You already have the documentation. The problem is clear.</p>
+            <a href="mailto:elena@kaizenconsult.es?subject=Customer%20Care%20AI%20Project%20-%20Wikifarmer&body=Hi%20Elena%2C%0A%0AI%27d%20like%20to%20confirm%20the%20Customer%20Care%20AI%20project%20we%27ve%20discussed.%0A%0A" class="btn btn-primary fade-in">Start project →</a>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-logo">
+            <svg width="22" height="22" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <style>
+                        .squircle-green { fill: #B5D63D; }
+                        .squircle-pink { fill: #E8687A; }
+                    </style>
+                </defs>
+                <g>
+                    <rect class="squircle-green" x="1" y="8" width="22" height="22" rx="6" ry="6" opacity="0.95"/>
+                    <rect class="squircle-pink" x="17" y="2" width="22" height="22" rx="6" ry="6" opacity="0.95"/>
+                </g>
+            </svg>
+            <span class="footer-logo-text">VINCULO</span>
+        </div>
+        <div>© 2024 VINCULO - Elherc Talent SL</div>
+        <div>Exclusive proposal for Wikifarmer</div>
+    </footer>
+
+    <script>
+        function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        
+        document.querySelectorAll('.fade-in, .stat-item, .problem-card, .arch-layer, .timeline-week').forEach(el => observer.observe(el));
+        
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.style.background = window.scrollY > 100 ? 'rgba(245, 245, 243, 0.98)' : 'rgba(245, 245, 243, 0.9)';
+            nav.style.boxShadow = window.scrollY > 100 ? '0 2px 20px rgba(0, 0, 0, 0.05)' : 'none';
+        });
+    </script>
+</body>
+</html>
+
